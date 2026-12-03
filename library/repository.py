@@ -15,7 +15,12 @@ def find_book(book_id: int) -> dict | None:
 def update_book(book_id: int, changes: dict) -> bool: 
     """Apply changes to one book; rewrite the file. Return success.""" 
     ... 
-  
+    books = get_all_books()
+    for book in books:
+            if book["id"] == book_id:
+                book.update(changes)
+            print(f"Updated book id={book_id}")
+              
 def delete_book(book_id: int) -> bool: 
     """Remove one book; rewrite the file. Return success.""" 
     ... 
@@ -23,3 +28,6 @@ def delete_book(book_id: int) -> bool:
 def next_id() -> int: 
     """Compute the next auto-increment id.""" 
     ... 
+    books = get_all_books()
+    return max((book["id"] for book in books))
+    
