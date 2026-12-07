@@ -11,6 +11,7 @@ def add_book(book: dict) -> None:
 def find_book(book_id: int) -> dict | None: 
     """Return the matching book, or None.""" 
     ... 
+    return next(book for book in get_all_books()), None
   
 def update_book(book_id: int, changes: dict) -> bool: 
     """Apply changes to one book; rewrite the file. Return success.""" 
@@ -23,7 +24,8 @@ def update_book(book_id: int, changes: dict) -> bool:
               
 def delete_book(book_id: int) -> bool: 
     """Remove one book; rewrite the file. Return success.""" 
-    ... 
+    books = get_all_books()
+    ... ([models.(book) for book in remaining])
   
 def next_id() -> int: 
     """Compute the next auto-increment id.""" 
