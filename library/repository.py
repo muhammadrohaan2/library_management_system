@@ -3,10 +3,20 @@ from library import storage, models
 def get_all_books() -> list[dict]: 
     """Read + parse every book.""" 
     ...  # TODO: read_all_lines -> parse_line each 
+    books = []
+    for line_number, line in enumerate(storage.read_all_lines(), start=1):
+           
+            books.append(models.parse_line(line))
+    return books 
+    
+    
   
 def add_book(book: dict) -> None: 
     """Serialize and append one book.""" 
     ... 
+    storage.append_line(models.to_line(book))
+    write_log(f"Added book id={book['id']}")
+    
   
 def find_book(book_id: int) -> dict | None: 
     """Return the matching book, or None.""" 
@@ -25,7 +35,7 @@ def update_book(book_id: int, changes: dict) -> bool:
 def delete_book(book_id: int) -> bool: 
     """Remove one book; rewrite the file. Return success.""" 
     books = get_all_books()
-    ... ([models.(book) for book in remaining])
+    ... ([models(book) for book in remaining])
   
 def next_id() -> int: 
     """Compute the next auto-increment id.""" 
