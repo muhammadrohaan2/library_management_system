@@ -6,8 +6,14 @@ def validate_book(book: dict) -> list[str]:
   
 def search_books(query: str) -> list[dict]: 
     """Case-insensitive match on title or author.""" 
-    ...  # TODO: comprehension over repository.get_all_books() 
-  
+    ...  # TODO: comprehension over repository.get_all_books()  term = query.strip().lower()
+    return [
+            book for book in repository.get_all_books()
+            if term in book["title"].lower() or term in book["author"].lower()
+        ]
 def sort_books(books: list[dict], key: str = "title") -> list[dict]: 
     """Return books sorted by the given field.""" 
     ...  # TODO: sorted(..., key=lambda b: b[key]) 
+    if key not in ("id", "title", "author", "year"):
+            key = "title"
+    return sorted(books, key=lambda book: book[key])
