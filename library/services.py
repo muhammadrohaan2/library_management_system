@@ -3,6 +3,21 @@ from library import repository
 def validate_book(book: dict) -> list[str]: 
     """Return a list of error messages (empty list means valid).""" 
     ...  # TODO: title non-empty, year is a sensible int, etc. 
+    errors = []
+    title = str(book.get("title", "")).strip()
+    author = str(book.get("author", "")).strip()
+    year = book.get("year")
+
+    if not title:
+        errors.append("Title cannot be empty.")
+    if not author:
+        errors.append("Author cannot be empty.")
+    if "|" in title or "|" in author:
+        errors.append("Title and author cannot contain the pipe character.")
+    if not isinstance(year, int) or not 0 < year <= 9999:
+        errors.append("Year must be a valid positive year.")
+    return errors
+
   
 def search_books(query: str) -> list[dict]: 
     """Case-insensitive match on title or author.""" 
