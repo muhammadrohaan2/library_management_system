@@ -1,6 +1,5 @@
-from xml.parsers.expat import errors
 
-from library import services, repository, utils 
+from library import services, utils, repository 
   
 def run() -> None: 
     """Main menu loop — the only place that prints or reads input.""" 
@@ -17,7 +16,7 @@ def run() -> None:
         try: 
             if choice == "0":
                     print("Goodbye!")
-                    write_log("Application exited")
+                    utils.write_log("Application exited")
                     break
             elif choice == "1":
                     handle_add()
@@ -35,41 +34,53 @@ def run() -> None:
                 print("Invalid option. Try again.")
                 continue
         except (OSError, ValueError) as error:
-                write_log(f"Menu option {choice} failed: {error}")
+                utils.write_log(f"Menu option {choice} failed: {error}")
                 print(f"Something went wrong: {error}")
+                continue
         # print menu, read choice, dispatch to the right handler 
         ... 
   
-       
-def handle_add() -> None:
-    """Collect details and add a book through the service layer."""
-    title = input("Book title: ").strip()
-    author = input("Author: ").strip()
-    year = prompt_int("Publication year: ")
-    success, errors = services.create_book(title, author, year)
-    if success:
-        print("Book added successfully.")
-    else:
-        for error in errors:
-            print(error)
 
+def handle_add():    
 
-def handle_add():
-    title = input("Enter book title: ")
-    author = input("Enter author name: ")
-    year = int(input("Enter book year: "))
-    if added: 
-     print("Book Added Successfully!")
-    else:
-     print("Failed to add book, Try again.")
-    
+    title=input("Enter title of book: ")
 
-def handle_list() -> None:
-    """List books, optionally sorted."""
-    books = repository.get_all_books()
-    choice = input("Sort by title, author, year or id? (Enter = title): ").strip().lower()
-    print_books(services.sort_books(books, choice or "title"))
+    author=input("Enter author of book: ")
 
+    year=(input("Enter year of book: "))
+
+    new_book={
+
+        'id':repository.next_id(),
+
+        'title':title,
+
+        'author':author,
+
+        'year':year,
+
+        'available':True
+
+    }
+
+    errors=services.validate_book(new_book)
+
+    if errors:
+
+        print("\nErrors in Information of new Book\n")
+
+        for e in errors:
+
+            print('-',e)
+
+        return
+
+    new_book['year']=int(new_book['year'])
+
+    repository.add_book(new_book)
+
+    print("New Book Added Successfully")
+ 
 
 def handle_list():
     books = repository.get_all_books()
@@ -77,12 +88,33 @@ def handle_list():
     for book in books:
         print(book)
 
-def handle_search() -> None:
-    """Search books by title or author."""
-    query = input("Enter title or author to search: ").strip()
-    print_books(services.search_books(query))
-
 def handle_search():
-    title = input("Enter book title to search: ")
-    book = services.search_books(title)
-    print(book)
+    title = input("Enter book title to search: ").strip()
+    books = services.search_books(title)
+    for book in books:
+        print(book)
+
+def handle_update():
+    id = input("Enter new ID: ")
+    title = input("Enter new title: ")
+    author = input("Enter new author: ")
+    year = input("Enter new year: ")
+    print("Book updated successfully.")
+
+def handle_borrow_return():
+    services.search_books = input("Enter book ID: ")
+    for book in repository.get_all_books():
+          if book['id'] == services.search_books:
+
+            if book['available']:
+                print("Book borrowed!")
+
+            else:
+                print("Book returned!")
+
+def handle_delete():
+      services.search_books = input("Enter book ID: ")
+for book in repository.get_all_books():
+        if book['id'] == services.search_books:
+            repository.get_all_books().remove(book)
+            print("Book deleted successfully.")

@@ -1,3 +1,6 @@
+from dbm import error
+
+
 def write_log(message: str) -> None: 
     """Append a timestamped line to app.log.""" 
     ...  # reuse your Chapter 8 pattern 
@@ -9,6 +12,10 @@ def write_log(message: str) -> None:
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     with open(LOG_FILE, "a", encoding="utf-8") as file:
         file.write(f"[{timestamp}] {message}\\n")
+
+
+
+
 
 def prompt_int(message: str) -> int: 
     """Ask until the user types a valid integer.""" 
