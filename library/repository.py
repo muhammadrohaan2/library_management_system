@@ -31,12 +31,18 @@ def update_book(book_id: int, changes: dict) -> bool:
             if book["id"] == book_id:
                 book.update(changes)
             print(f"Updated book id={book_id}")
+
               
 def delete_book(book_id: int) -> bool: 
     """Remove one book; rewrite the file. Return success.""" 
     books = get_all_books()
-    ... ([models(book) for book in remaining])
-  
+    for book in books:
+        if book["id"] == book_id:
+            books.remove(book)
+            storage.write_all_lines([models.to_line(book) for book in books])
+            return True
+    return False
+
 def next_id() -> int: 
     """Compute the next auto-increment id.""" 
     ... 

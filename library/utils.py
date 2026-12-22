@@ -14,9 +14,6 @@ def write_log(message: str) -> None:
         file.write(f"[{timestamp}] {message}\\n")
 
 
-
-
-
 def prompt_int(message: str) -> int: 
     """Ask until the user types a valid integer.""" 
     ... 

@@ -22,13 +22,19 @@ def validate_book(book: dict) -> list[str]:
 def search_books(query: str) -> list[dict]: 
     """Case-insensitive match on title or author.""" 
     ...  # TODO: comprehension over repository.get_all_books()  term = query.strip().lower()
-    return [
-            book for book in repository.get_all_books()
-            if term in book["title"].lower() or term in book["author"].lower()
-        ]
+    books = repository.get_all_books()
+    results = []
+    for book in books:
+        if query.lower() in book["title"].lower() or query.lower() in book["author"].lower():
+            results.append(book)
+    return results
+
+
 def sort_books(books: list[dict], key: str = "title") -> list[dict]: 
     """Return books sorted by the given field.""" 
-    ...  # TODO: sorted(..., key=lambda b: b[key]) 
-    if key not in ("id", "title", "author", "year"):
-            key = "title"
-    return sorted(books, key=lambda book: book[key])
+    ...  # TODO: sorted(..., key=lambda b: b[key])
+    key = input("Sort books by (id, title, author, year): ")
+    if key not in ["id", "title", "author", "year"]:
+        key = "title"
+    books = sorted(books, key=lambda book: book[key])
+    return books    

@@ -44,41 +44,24 @@ def run() -> None:
 def handle_add():    
 
     title=input("Enter title of book: ")
-
     author=input("Enter author of book: ")
-
     year=(input("Enter year of book: "))
-
     new_book={
-
         'id':repository.next_id(),
-
         'title':title,
-
         'author':author,
-
         'year':year,
-
         'available':True
-
     }
-
     errors=services.validate_book(new_book)
-
     if errors:
-
         print("\nErrors in Information of new Book\n")
-
         for e in errors:
-
             print('-',e)
-
         return
-
+    
     new_book['year']=int(new_book['year'])
-
     repository.add_book(new_book)
-
     print("New Book Added Successfully")
  
 
@@ -95,11 +78,13 @@ def handle_search():
         print(book)
 
 def handle_update():
-    id = input("Enter new ID: ")
-    title = input("Enter new title: ")
-    author = input("Enter new author: ")
-    year = input("Enter new year: ")
-    print("Book updated successfully.")
+    id = input("Enter book ID to update: ")
+    for book in repository.get_all_books():
+        if book['id'] == id:
+            book['title'] = input("Enter new title: ")
+            book['author'] = input("Enter new author: ")
+            book['year'] = input("Enter new year: ")
+            print("Book updated successfully!")
 
 def handle_borrow_return():
     services.search_books = input("Enter book ID: ")
@@ -113,8 +98,8 @@ def handle_borrow_return():
                 print("Book returned!")
 
 def handle_delete():
-      services.search_books = input("Enter book ID: ")
+      repository.delete_book = input("Enter book ID: ")
 for book in repository.get_all_books():
-        if book['id'] == services.search_books:
+        if book['id'] == repository.delete_book:
             repository.get_all_books().remove(book)
             print("Book deleted successfully.")

@@ -2,8 +2,12 @@ from library.config import DATA_FILE
   
 def read_all_lines() -> list[str]: 
     """Return every non-empty line from the data file.""" 
-    with open(DATA_FILE, "r") as file: 
-        return [line for line in file.read().splitlines() if line.strip()] 
+    with open(DATA_FILE, "r") as file:
+        books = []
+        for line in file.read().splitlines():
+            if line.strip():
+                books.append(line)
+        return books
   
 def write_all_lines(lines: list[str]) -> None: 
     """Overwrite the data file with these lines.""" 
@@ -16,6 +20,7 @@ def write_all_lines(lines: list[str]) -> None:
     with open(DATA_FILE, "w", encoding="utf-8") as file:
         for line in lines:
             file.write(line.rstrip("\\n") + "\\n")
+            
 def append_line(line: str) -> None: 
     """Add one line to the end of the data file.""" 
     ...  # TODO: open in "a" mode 
